@@ -1,0 +1,36 @@
+# gpsim 0.32.1. The 1k stimulus and two 500 ohm loads give 2 V and 3 V.
+stimulus asynchronous_stimulus
+initial_state 0
+start_cycle 0
+{ 600, 1, 1100, 0 }
+name levels
+end
+module library libgpsim_modules
+module load pullup pu
+module load pulldown pd
+pu.voltage = 5.0
+pu.resistance = 500
+pd.resistance = 500
+node n0
+attach n0 levels gpio0 pu.pin pd.pin
+node n2
+attach n2 gpio2
+break c 500
+run
+gpio0
+cmcon
+gpio2
+dump r
+break c 1000
+run
+gpio0
+cmcon
+gpio2
+dump r
+break c 1500
+run
+gpio0
+cmcon
+gpio2
+dump r
+quit

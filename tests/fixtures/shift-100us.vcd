@@ -1,0 +1,70 @@
+$timescale 1 us $end
+$scope module AX12 $end
+$var wire 1 0 GP0 $end
+$var wire 1 1 GP1 $end
+$var wire 1 2 GP2 $end
+$var wire 1 3 GP3 $end
+$var wire 1 4 GP4 $end
+$var wire 1 5 GP5 $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+10
+z1
+z2
+13
+z4
+15
+$end
+#6
+01
+02
+04
+#21
+14
+#22
+04
+#29
+11
+#30
+14
+#31
+04
+#36
+01
+#39
+14
+#40
+04
+#48
+14
+#49
+04
+#56
+11
+#57
+14
+#58
+04
+#63
+01
+#66
+14
+#67
+04
+#75
+14
+#76
+04
+#83
+11
+#84
+14
+#85
+04
+#89
+12
+#90
+02
+#100

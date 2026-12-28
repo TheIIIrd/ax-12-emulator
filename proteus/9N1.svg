@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="515" viewBox="0 0 1180 515" font-family="DejaVu Sans, sans-serif" fill="#172f44" font-size="18">
+<title>AX-12. Проверка 9N1 внутри Proteus</title>
+<defs>
+<marker id="b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#2060a5" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="g" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#047359" d="M0 0L6 3L0 6Z"/></marker>
+</defs>
+<rect width="1180" height="515" fill="#f3f6f9"/>
+<text x="38" y="46" font-weight="bold" font-size="26">AX-12  /  Проверка девятого бита</text>
+<text x="38" y="81">AX-12 на COM3  ↔  com0com  ↔  COMPIM на COM4     ·     9600 бод     ·     8N1</text>
+<g fill="white" stroke="#859bb0" stroke-width="2">
+<rect x="38" y="135" width="224" height="240" rx="10"/><rect x="420" y="135" width="332" height="240" rx="10"/><rect x="915" y="135" width="227" height="240" rx="10"/>
+</g>
+<g text-anchor="middle" font-weight="bold">
+<text x="150" y="170">P1 · COMPIM</text><text x="586" y="170">U1 · PIC12F675</text><text x="1028" y="170">U2 · PIC12F675</text>
+<text x="341" y="211" fill="#2060a5">8N1</text><text x="833" y="211" fill="#047359">9N1</text>
+</g>
+<g text-anchor="end">
+<text x="246" y="243">RXD  2</text><text x="246" y="305">TXD  3</text>
+<text x="735" y="243">GP0  7</text><text x="735" y="305">GP4  3</text>
+</g>
+<text x="437" y="243">2  GP5</text><text x="437" y="305">6  GP1</text>
+<text x="932" y="243">2  GP5</text><text x="932" y="305">6  GP1</text>
+<g stroke-width="3">
+<path stroke="#2060a5" marker-end="url(#b)" d="M262 237H420"/><path stroke="#2060a5" marker-end="url(#b)" d="M420 299H262"/>
+<path stroke="#047359" marker-end="url(#g)" d="M752 237H915"/><path stroke="#047359" marker-end="url(#g)" d="M915 299H752"/>
+</g>
+<g text-anchor="middle" font-size="16">
+<text x="150" y="352">COM4</text><text x="586" y="352">compim_9n1.hex</text><text x="1028" y="352">uart_9n1.hex</text>
+<text x="341" y="328" fill="#2060a5">A / B / C / !</text><text x="833" y="328" fill="#047359">Эхо</text>
+</g>
+<text x="38" y="421">Оба PIC  ·  4 МГц  ·  вывод 1 к +5 В  ·  вывод 8 к GND  ·  100 нФ между 1 и 8 у каждого PIC</text>
+<text x="38" y="456">U2  ·  вывод 4 (MCLR) через 10 кОм к +5 В.  P1  ·  вывод 5 к GND, если доступен.</text>
+<text x="38" y="490" font-size="16" fill="#456074">Только для симуляции. Стрелки указывают направление сигнала. Номера у контактов соответствуют выводам деталей.</text>
+</svg>
