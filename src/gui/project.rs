@@ -132,6 +132,28 @@ mod tests {
     use std::fs;
 
     #[test]
+    fn board_save_shrinks_after_path_error_clears() {
+        let ctx = Context::default();
+        let app = App::new(&ctx);
+        let mut dialog = Dialog::new(Path::new("."), &app.machine.lock().unwrap());
+        let height = |dialog: &mut Dialog| {
+            for _ in 0..4 {
+                let _ = ctx.run(RawInput::default(), |ctx| {
+                    dialog.show(ctx, &mut None);
+                });
+            }
+            ctx.memory(|m| m.area_rect("save-board").unwrap().height())
+        };
+        let initial = height(&mut dialog);
+        dialog.error = Some("Ошибка записи".into());
+        let expanded = height(&mut dialog);
+        dialog.error = None;
+        let cleared = height(&mut dialog);
+        assert!(expanded > initial);
+        assert!((initial - cleared).abs() <= 1.);
+    }
+
+    #[test]
     fn portable_project_restores_board_without_execution_state() {
         let temp = tempfile::tempdir().unwrap();
         let original = temp.path().join("test.hex");

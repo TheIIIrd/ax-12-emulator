@@ -416,7 +416,7 @@ impl Editor {
                         }
                     };
                     crate::theme::compact(ui);
-                    return ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    return crate::theme::dialog_row(ui, |ui| {
                         save_first = ui.button(save).clicked();
                         let cancel = ui.button("Отмена").clicked();
                         done = ui.button(discard).clicked();
@@ -425,7 +425,12 @@ impl Editor {
                 }
                 Dialog::Log => {
                     ui.heading("Журнал GPASM");
-                    ScrollArea::both().max_height(280.).show(ui, |ui| {
+                    // Let short logs shrink, but give long logs the same viewport after any dialog.
+                    const LOG_HEIGHT: f32 = 280.;
+                    let area = ScrollArea::both()
+                        .min_scrolled_height(LOG_HEIGHT)
+                        .max_height(LOG_HEIGHT);
+                    area.show(ui, |ui| {
                         for line in self.log.lines().take(500) {
                             let n = line
                                 .strip_prefix("main.asm:")
@@ -443,7 +448,7 @@ impl Editor {
                     if self.log.lines().count() > 500 {
                         ui.label("Показаны первые 500 строк");
                     }
-                    return ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    return crate::theme::dialog_row(ui, |ui| {
                         ui.button("Закрыть").clicked()
                     }).inner;
                 }
@@ -749,6 +754,40 @@ fn highlight(ui: &Ui, buf: &dyn TextBuffer, _: f32) -> Arc<Galley> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn dialog_height(ctx: &Context, editor: &mut Editor) -> f32 {
+        for _ in 0..5 {
+            let _ = ctx.run(RawInput::default(), |ctx| {
+                editor.modal(ctx, &mut PathBuf::new(), &mut None);
+            });
+        }
+        ctx.memory(|m| m.area_rect("editor-dialog").unwrap().height())
+    }
+
+    #[test]
+    fn editor_dialog_fits_current_content() {
+        let ctx = Context::default();
+        let mut editor = Editor::default();
+        editor.save_dialog(Path::new("."), false, None);
+        let compact = dialog_height(&ctx, &mut editor);
+        editor.log = "main.asm:12: Error\n".repeat(50);
+        editor.dialog = Some(Dialog::Log);
+        let log = dialog_height(&ctx, &mut editor);
+        let fresh = dialog_height(&Context::default(), &mut editor);
+        assert!((log - fresh).abs() <= 1.);
+        editor.log = "Error".into();
+        let short = dialog_height(&ctx, &mut editor);
+        assert!(short < log - 100.);
+        editor.log = "main.asm:12: Error\n".repeat(50);
+        assert!((dialog_height(&ctx, &mut editor) - fresh).abs() <= 1.);
+        editor.save_dialog(Path::new("."), false, None);
+        let reopened = dialog_height(&ctx, &mut editor);
+        editor.save_dialog(Path::new("."), true, None);
+        let hex = dialog_height(&ctx, &mut editor);
+        assert!((hex - compact).abs() <= 1.);
+        assert!(log > compact + 100.);
+        assert!((compact - reopened).abs() <= 1.);
+    }
+
     #[test]
     fn gutter_tracks_long_source_at_different_scales() {
         let src = "        movlw 0x81 ; Проверка\n\n".repeat(300);
