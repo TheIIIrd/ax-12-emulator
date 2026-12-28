@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Северное сияние",
+  "base": "catppuccin_mocha",
+  "colors": {
+    "accent": "#89DCEB",
+    "success": "#CBA6F7",
+    "selected": "#274554"
+  }
+}

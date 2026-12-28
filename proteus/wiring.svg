@@ -1,0 +1,55 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620">
+<title>AX-12. Второй PIC12F675 в Proteus 8</title>
+<defs>
+ <style>
+ text{font:16px 'DejaVu Sans',sans-serif; fill:#183147}
+ .big{font-size:26px;font-weight:bold}.b{font-weight:bold}.m{font:16px 'DejaVu Sans Mono',monospace}.small{font-size:14px;fill:#4a6074}
+ .wire{stroke:#244862;stroke-width:2.5;stroke-linejoin:round;fill:none}.net{stroke:#04786e;stroke-width:3;fill:none}.green{fill:#04786e}
+ </style>
+ <g id="g" class="wire"><path d="M0 0v9m-15 0h30m-25 6h20m-15 6h10"/></g>
+ <g id="led"><path d="M0 0H44M104 0H151M177 0H230" class="wire"/>
+ <rect x="44" y="-10" width="60" height="20" class="wire"/>
+ <path d="M151 -13V13L177 0Z" fill="currentColor" stroke="#244862" stroke-width="2"/>
+ <path d="M177 -14V14M165 -19l12 -12m-7 0h7v7m-1 5 12 -12m-7 0h7v7" class="wire"/>
+ <text x="133" y="23" class="small">A</text><text x="184" y="23" class="small">K</text></g>
+</defs>
+<rect width="1120" height="620" fill="#f8fbfd"/>
+<text x="44" y="49" class="big">AX-12  /  Второй PIC в Proteus 8</text>
+<text x="1075" y="46" text-anchor="end" class="m">9600 · 8N1    /    4 МГц</text>
+<path d="M44 76H1076" stroke="#bccfdb"/>
+<rect x="44" y="180" width="182" height="215" rx="8" fill="#e1f4ef" stroke="#04786e" stroke-width="2"/>
+<text x="66" y="211" class="b">P1   COMPIM</text><text x="66" y="234" class="small">COM4</text>
+<text x="207" y="276" text-anchor="end" class="m">RXD   2</text>
+<text x="207" y="346" text-anchor="end" class="m">TXD   3</text>
+<path d="M226 270H432M226 340H432" class="net"/>
+<path d="M345 270l-14 -7v14zM315 340l14 -7v14z" fill="#04786e"/>
+<text x="330" y="253" text-anchor="middle" class="green">Команда</text>
+<text x="330" y="323" text-anchor="middle" class="green">Ответ</text>
+<rect x="432" y="180" width="288" height="264" rx="8" fill="#e6eef7" stroke="#244862" stroke-width="2"/>
+<text x="576" y="211" text-anchor="middle" class="b">U1   PIC12F675</text>
+<text x="576" y="235" text-anchor="middle" class="m">1 · VDD</text>
+<text x="448" y="276" class="m">2  GP5/RX</text><text x="448" y="346" class="m">6  GP1/TX</text>
+<text x="448" y="406" class="m">4  GP3</text><text x="703" y="276" text-anchor="end" class="m">GP0  7</text>
+<text x="703" y="346" text-anchor="end" class="m">GP2  5</text><text x="703" y="406" text-anchor="end" class="m">GP4  3</text>
+<text x="576" y="428" text-anchor="middle" class="m">8 · VSS</text>
+<path class="wire" d="M576 180V130h-13 26M576 444v32M576 150H747v10m0 18v12M733 160h28m-28 18h28"/>
+<circle cx="576" cy="150" r="4" fill="#244862"/><text x="576" y="117" text-anchor="middle" class="b">+5 V</text>
+<use xlink:href="#g" x="576" y="476"/><use xlink:href="#g" x="747" y="190"/>
+<text x="775" y="159">C1   100 нФ</text>
+<use xlink:href="#led" x="720" y="270" color="#69c598"/><use xlink:href="#led" x="720" y="340" color="#f17d74"/>
+<text x="794" y="246" text-anchor="middle" class="small">R1 · 1 кОм</text><text x="794" y="316" text-anchor="middle" class="small">R2 · 1 кОм</text>
+<text x="916" y="251" class="b">D1</text><text x="916" y="321" class="b">D2</text>
+<path d="M950 270H1010V376M950 340H1010" class="wire"/><circle cx="1010" cy="340" r="4" fill="#244862"/>
+<use xlink:href="#g" x="1010" y="376"/>
+<text x="737" y="406" class="small">Не подключать</text>
+<path d="M432 400H295v28m0 44v18m0 -62 24 39" class="wire"/>
+<circle cx="295" cy="428" r="4" fill="#244862"/><circle cx="295" cy="472" r="4" fill="#244862"/>
+<use xlink:href="#g" x="295" y="490"/>
+<text x="334" y="460" class="b">B1</text>
+<path d="M295 400H254V469h-49m-60 0H90v-14m-13 0h26" class="wire"/>
+<circle cx="295" cy="400" r="4" fill="#244862"/><rect x="145" y="459" width="60" height="20" class="wire"/>
+<text x="90" y="442" text-anchor="middle" class="b">+5 V</text><text x="175" y="503" text-anchor="middle" class="small">R3 · 10 кОм</text>
+<path d="M44 540H1076" stroke="#bccfdb"/>
+<text x="44" y="574" class="b">AX-12 · COM3 · compim_controller.hex</text><text x="1075" y="574" text-anchor="end" class="b">Proteus · COM4 · compim_node.hex</text>
+<text x="44" y="600" class="small">Номера выводов указаны для DIP-8. Расположение контактов условное. Перемычку между RXD и TXD снять.</text>
+</svg>
