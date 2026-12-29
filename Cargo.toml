@@ -1,6 +1,6 @@
 [package]
 name = "ax12"
-version = "0.31.0-alpha.13"
+version = "0.31.0-rc.1"
 edition = "2021"
 rust-version = "1.88"
 publish = false
