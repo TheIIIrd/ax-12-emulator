@@ -128,7 +128,12 @@ fn main() {
             );
             assert_eq!(state!(x), state!(y), "{name} after step {i}");
             if name == "uart_echo" && i == 299999 {
-                let expected: Vec<u8> = b"AX-12".iter().copied().chain(0..=255).collect();
+                let expected: Vec<u16> = b"AX-12"
+                    .iter()
+                    .copied()
+                    .map(u16::from)
+                    .chain(0..=255)
+                    .collect();
                 assert_eq!(y.uart().history(), &expected);
             }
         }
