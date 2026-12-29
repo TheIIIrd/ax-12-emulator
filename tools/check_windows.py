@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 from zipfile import ZipFile
 
+from package_gui import check_version
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -31,7 +33,7 @@ def check(archive, exe):
         return archive.read("AX12/" + name)
 
     binary = exe.read_bytes()
-    if read("ax12-gui.exe") != binary or version.encode() not in binary:
+    if read("ax12-gui.exe") != binary:
         raise SystemExit("GUI build or version mismatch")
     digest = hashlib.sha256(binary).hexdigest()
     if read("SHA256SUMS.txt").decode().split() != [digest, "ax12-gui.exe"]:
@@ -39,8 +41,7 @@ def check(archive, exe):
 
     # The Windows guide omits developer sections but shares user instructions.
     guide = read("README.md").decode()
-    if version not in guide.splitlines()[0]:
-        raise SystemExit("Windows README version mismatch")
+    check_version(version, guide, binary)
     source = (ROOT / "README.md").read_text(encoding="utf-8")
     intro = source.split("\n## Разработчику", 1)[0].replace(
         " Если скачали исходники, начните со [сборки](docs/dev/build.md).", "")
