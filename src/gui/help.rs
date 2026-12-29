@@ -1,5 +1,7 @@
 use eframe::egui::*;
 
+// The packager also checks this complete label in the executable.
+const VERSION: &str = concat!("AX-12 (", env!("CARGO_PKG_VERSION"), ")");
 const MAC: bool = cfg!(target_os = "macos");
 pub const OPEN: &str = if MAC { "Cmd+O" } else { "Ctrl+O" };
 pub const SAVE: &str = if MAC { "Cmd+S" } else { "Ctrl+S" };
@@ -72,6 +74,7 @@ pub fn show(ctx: &Context, tooltips: &mut bool, serial_tab: &mut bool) -> bool {
         ui.checkbox(tooltips, "Показывать всплывающие подсказки");
         ui.weak("Подсветка изменений и сообщения об ошибках останутся видны.");
         ui.horizontal(|ui| {
+            ui.weak(VERSION);
             ui.weak("Справка не приостанавливает плату.");
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 ui.button("Закрыть").clicked()
@@ -110,6 +113,7 @@ mod tests {
             }
             let out = draw(&mut serial_tab);
             let mut found_close = false;
+            let mut found_version = false;
             for s in &out.shapes {
                 if let Shape::Text(t) = &s.shape {
                     let bounds = t.visual_bounding_rect();
@@ -125,6 +129,7 @@ mod tests {
                             assert!(fonts.has_glyph(&font, c), "missing {c} in {text}");
                         }
                     });
+                    found_version |= text == VERSION;
                     if text == "Закрыть" {
                         found_close = true;
                         let pos = bounds.center();
@@ -135,7 +140,7 @@ mod tests {
                     }
                 }
             }
-            assert!(found_close);
+            assert!(found_close && found_version);
         }
     }
 }

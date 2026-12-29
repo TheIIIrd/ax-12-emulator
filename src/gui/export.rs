@@ -169,10 +169,7 @@ impl Dialog {
             }
             return false;
         }
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            ui.button("Отмена").clicked()
-        })
-        .inner
+        crate::theme::dialog_row(ui, |ui| ui.button("Отмена").clicked()).inner
     }
 }
 

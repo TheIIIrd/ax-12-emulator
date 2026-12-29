@@ -370,8 +370,14 @@ pub(super) fn module_title(ui: &mut Ui, title: &str) -> Response {
     )
 }
 
+// A full-height footer would keep the previous modal height after content shrinks.
+pub(super) fn dialog_row<R>(ui: &mut Ui, buttons: impl FnOnce(&mut Ui) -> R) -> InnerResponse<R> {
+    let size = vec2(ui.available_width(), ui.spacing().interact_size.y);
+    ui.allocate_ui_with_layout(size, Layout::right_to_left(Align::Center), buttons)
+}
+
 pub(super) fn dialog_actions(ui: &mut Ui, primary: &str) -> bool {
-    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+    dialog_row(ui, |ui| {
         let confirmed = ui.button(primary).clicked();
         if ui.button("Отмена").clicked() {
             ui.close();

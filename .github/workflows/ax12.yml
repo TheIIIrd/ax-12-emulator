@@ -48,6 +48,16 @@ jobs:
           rustc -vV
           cargo fmt --check
           cargo fetch --locked --target "$TARGET"
+      - name: Audit locked dependencies
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: |
+          cd "$RUNNER_TEMP"
+          version=0.23.0
+          archive="cargo-audit-x86_64-unknown-linux-gnu-v$version"
+          curl -fsSL --retry 3 "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v$version/$archive.tgz" -o audit.tgz
+          echo "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59  audit.tgz" | sha256sum --check
+          tar -xzf audit.tgz "$archive/cargo-audit"
+          "./$archive/cargo-audit" audit --file "$GITHUB_WORKSPACE/Cargo.lock"
       - name: Tests
         run: |
           if [[ "$TARGET" == x86_64-unknown-linux-gnu ]]; then

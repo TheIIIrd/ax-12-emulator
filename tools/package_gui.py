@@ -9,6 +9,14 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_version(version, guide, binary):
+    # A stable version is also the prefix of its release candidates.
+    if guide.partition("\n")[0] != f"# AX-12 · {version}":
+        raise SystemExit(f"Expected README.md for AX-12 {version}")
+    if f"AX-12 ({version})".encode() not in binary:
+        raise SystemExit(f"Expected GUI build for AX-12 {version}")
+
+
 def manifest(target, binary):
     metadata = json.loads(subprocess.check_output([
         "cargo", "metadata", "--locked", "--offline", "--all-features",
@@ -19,8 +27,7 @@ def manifest(target, binary):
     guide = (ROOT / "README.md").read_text(encoding="utf-8").split("\n## Разработчику", 1)[0]
     guide = guide.replace(" Если скачали исходники, начните со [сборки](docs/dev/build.md).", "")
     data = binary.read_bytes()
-    if version not in guide.splitlines()[0] or version.encode() not in data:
-        raise SystemExit("Check versions in Cargo.toml, README.md and the executable")
+    check_version(version, guide, data)
     files = {binary.name: data, "README.md": (guide.rstrip() + "\n").encode(),
              "SHA256SUMS.txt": f"{hashlib.sha256(data).hexdigest()}  {binary.name}\n".encode()}
     for name in ("CHANGELOG.md", "tools/uart_peer.py"):

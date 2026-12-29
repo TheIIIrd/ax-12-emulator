@@ -73,6 +73,8 @@ python3 tools/package_gui.py x86_64-unknown-linux-gnu
 
 ## Перед выпуском
 
-С установленным cargo-audit выполните `cargo audit` в корне исходников с доступом к свежей базе RustSec. Сохраните дату обновления базы и результаты. Если база недоступна, проверка остаётся открытой. Не отключайте проверку TLS.
+Проверьте шаг **Audit locked dependencies** в задании Linux x64. Для повторения вручную выполните `cargo audit --file Cargo.lock` из корня проекта с установленным cargo-audit. Нужен доступ к свежей базе RustSec.
 
-При предыдущей проверке обнаружено [предупреждение о прекращении поддержки ttf-parser](https://rustsec.org/advisories/RUSTSEC-2026-0192.html). Проверьте цепочку командой `cargo tree --locked --all-features -i ttf-parser`. После обновления графических зависимостей проверьте подписи и кириллицу.
+**29 декабря 2026 года, alpha.13.** cargo-audit 0.23.0 проверил 337 записей Cargo.lock по [базе RustSec](https://github.com/RustSec/advisory-db/commit/488409539a41dad06af92ce9b896740d80d25e19). Совпадений с известными уязвимостями нет. Осталось одно предупреждение — [поддержка ttf-parser прекращена](https://rustsec.org/advisories/RUSTSEC-2026-0192.html).
+
+Версия 0.25.1 нужна для отрисовки текста через egui. AX-12 использует встроенные шрифты. При следующем обновлении egui проверьте цепочку командой `cargo tree --locked --all-features -i ttf-parser`, а затем проверьте кириллицу в окне приложения.
